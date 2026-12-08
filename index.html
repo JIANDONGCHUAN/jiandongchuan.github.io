@@ -269,6 +269,20 @@
             },
             "news": [
                 {
+                    "id": 17,
+                    "date": "2026-11-22",
+                    "title": "Awarded Shaanxi Provincial Postdoctoral Research Project Grant (First Class)",
+                    "link": "#",
+                    "description": "Selected for First Class support under the Shaanxi Provincial Postdoctoral Research Project. Duration: January 2027 - December 2028. Amount: 150,000 RMB."
+                },
+                {
+                    "id": 16,
+                    "date": "2026-10-17",
+                    "title": "Poster presentation at the HKT Workshop",
+                    "link": "#",
+                    "description": "Presented a poster at the Himalaya-Karakoram-Tibet (HKT) Workshop in Chengdu, China."
+                },
+                {
                     "id": 15,
                     "date": "2026-08-26",
                     "title": "Awarded NSFC Young Scientists Fund (Category C)",
@@ -395,6 +409,19 @@
             ],
             "publications": [
                 {
+                    "id": 4,
+                    "title": "Extending pyGMT Into Deep Time With GPlately",
+                    "authors": "Müller, R.D., Williams, S.E., Leonard, J., Merdith, A., Boone, S.C., Zhou, J., ... Jian, D., ... Cannon, J.",
+                    "journal": "Geochemistry, Geophysics, Geosystems",
+                    "year": 2026,
+                    "month": "12",
+                    "day": "",
+                    "doi": "https://doi.org/10.1029/2026GC013377",
+                    "pdfUrl": "https://www.researchgate.net/profile/Dongchuan-Jian/research",
+                    "imageUrl": "assets/images/2026G3.png",
+                    "imageAlt": "GPlately workflow for extending pyGMT into deep time"
+                },
+                {
                     "id": 1,
                     "title": "Linking detrital zircon record and supercontinent over the past 3.5 billion years",
                     "authors": "Jian, D., Williams, S.E., Zhao, G., Yu, S.",
@@ -435,6 +462,16 @@
                 }
             ],
             "funding": [
+                {
+                    "id": 3,
+                    "title": "Postdoctoral Research Project (First Class)",
+                    "fundingBody": "Shaanxi Provincial Department of Human Resources and Social Security",
+                    "grantNumber": "",
+                    "awardedDate": "November 22, 2026",
+                    "duration": "January 2027 - December 2028",
+                    "amount": "150,000 RMB",
+                    "icon": "fa-graduation-cap"
+                },
                 {
                     "id": 1,
                     "title": "Research Project",
@@ -506,7 +543,16 @@
         }
         // Helper function to format date for display
         function formatDate(dateString) {
-            const date = new Date(dateString);
+            const parts = String(dateString).split('-').filter(Boolean);
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+            const year = parts[0];
+            const month = parseInt(parts[1], 10);
+            const day = parts[2];
+            if (!day) {
+                return `${monthNames[month - 1]} ${year}`;
+            }
+            const date = new Date(`${year}-${parts[1]}-${day}T00:00:00`);
             const options = { year: 'numeric', month: 'long', day: 'numeric' };
             return date.toLocaleDateString('en-US', options);
         }
@@ -557,8 +603,8 @@
                 </div>
             `;
             heroImageContainer.innerHTML = `
-                <div class="w-full h-[300px] md:h-[400px] rounded-2xl overflow-hidden shadow-2xl animate-float">
-                    <img src="${personalData.basicInfo.heroImage}" alt="${personalData.basicInfo.heroImageAlt}" class="w-full h-full object-cover">
+                <div class="w-full h-[300px] md:h-[400px] rounded-2xl overflow-hidden shadow-2xl animate-float bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                    <img src="${personalData.basicInfo.heroImage}" alt="${personalData.basicInfo.heroImageAlt}" class="w-full h-full object-cover" onerror="this.style.display='none';this.parentElement.innerHTML='&lt;span class=&quot;text-primary text-5xl font-bold&quot;&gt;DJ&lt;/span&gt;'">
                 </div>
                 <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl">
                     <div class="flex items-center gap-3">
@@ -741,8 +787,8 @@
                 pubsHtml += `
                     <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all">
                         <div class="flex flex-col md:flex-row">
-                            <div class="md:w-1/3 h-48 md:h-auto">
-                                <img src="${pub.imageUrl}" alt="${pub.imageAlt}" class="w-full h-full object-cover">
+                            <div class="md:w-1/3 h-48 md:h-auto bg-gradient-to-br from-primary/15 to-accent/15 flex items-center justify-center">
+                                <img src="${pub.imageUrl}" alt="${pub.imageAlt}" class="w-full h-full object-cover" onerror="this.style.display='none';this.parentElement.innerHTML='&lt;span class=&quot;text-primary/60 text-sm px-4 text-center&quot;&gt;${pub.journal}&lt;/span&gt;'">
                             </div>
                             <div class="md:w-2/3 p-6">
                                 <div class="flex items-center gap-2 mb-2">
